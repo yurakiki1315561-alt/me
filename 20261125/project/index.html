@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>의외로 해로운 것들 — 3D 체험</title>
+  <meta name="description" content="평소 안전한 음식도 어느 양부터 해로워지는지 3D로 체험해 보세요." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="top">
+    <h1>의외로 해로운 것들</h1>
+    <p class="sub">안전하다고 믿는 것도, 양과 속도가 독을 만듭니다.</p>
+  </header>
+
+  <main id="app">
+    <section id="select-screen" class="screen" aria-labelledby="select-title">
+      <h2 id="select-title">체험할 소재를 골라 보세요</h2>
+      <ul id="material-list" class="material-list"></ul>
+    </section>
+
+    <section id="play-screen" class="screen" hidden aria-labelledby="play-title">
+      <div class="play-head">
+        <button id="back-btn" class="btn ghost" type="button">← 소재 선택</button>
+        <h2 id="play-title"></h2>
+      </div>
+      <div class="stage">
+        <div id="canvas-wrap" class="canvas-wrap" aria-label="3D 모델. 드래그로 회전, 휠/핀치로 확대" role="img"></div>
+        <p class="hint">드래그해서 돌려보고, 휠·두 손가락으로 확대해 보세요</p>
+      </div>
+      <div class="panel">
+        <div class="gauge-label">
+          <span id="gauge-name"></span>
+          <strong id="gauge-value" aria-live="polite"></strong>
+        </div>
+        <div class="gauge" role="meter" id="gauge" aria-valuemin="0" aria-labelledby="gauge-name">
+          <div class="gauge-fill" id="gauge-fill"></div>
+          <div class="gauge-marks" id="gauge-marks"></div>
+        </div>
+        <p id="gauge-extra" class="extra"></p>
+        <p id="symptom" class="symptom" aria-live="polite"></p>
+        <button id="eat-btn" class="btn primary eat" type="button"></button>
+        <p class="small">누르거나 길게 눌러 계속 섭취 (키보드: Space/Enter)</p>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen" hidden aria-labelledby="result-title">
+      <h2 id="result-title">체험 결과</h2>
+      <div id="result-body" class="card"></div>
+      <div class="actions">
+        <button class="btn" type="button" data-action="retry">다시 해보기</button>
+        <button class="btn primary" type="button" data-action="next">다음 소재</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box" tabindex="-1">
+      <h2 id="modal-title">⚠️ 더 이상 드시면 안 됩니다</h2>
+      <p id="modal-amount" class="amount"></p>
+      <h3>왜 위험할까요?</h3><p id="modal-why"></p>
+      <h3>위험 용량</h3><p id="modal-dose"></p>
+      <h3>안전하게 먹는 방법</h3><p id="modal-safe"></p>
+      <h3>출처</h3><ul id="modal-sources" class="sources"></ul>
+      <p class="disclaimer">교육·흥미 목적이며 의학적 조언이 아닙니다. 증상이 있으면 병원/응급(119)에 연락하세요.</p>
+      <div class="actions">
+        <button class="btn" type="button" data-action="retry">다시 해보기</button>
+        <button class="btn" type="button" data-action="result">결과 보기</button>
+        <button class="btn primary" type="button" data-action="next">다음 소재</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>교육·흥미 목적이며 의학적 조언이 아닙니다. 증상이 있으면 병원/응급(119)에 연락하세요.</p>
+    <p>표시된 위험 용량은 대략적인 수치이며 개인차가 있습니다.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="data.js?v=2"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>
